@@ -2,6 +2,61 @@
 
 import { useState } from "react";
 
+type FieldProps = {
+  label: string;
+  value: string;
+  placeholder: string;
+  onChange: (value: string) => void;
+  type?: string;
+};
+
+function Field({
+  label,
+  value,
+  placeholder,
+  onChange,
+  type = "text",
+}: FieldProps) {
+  return (
+    <label className="field">
+      <span>{label}</span>
+      <input
+        type={type}
+        value={value}
+        placeholder={placeholder}
+        onChange={(event) => onChange(event.target.value)}
+      />
+    </label>
+  );
+}
+
+type TextAreaFieldProps = FieldProps & {
+  rows: number;
+  hint?: string;
+};
+
+function TextAreaField({
+  label,
+  value,
+  placeholder,
+  onChange,
+  rows,
+  hint,
+}: TextAreaFieldProps) {
+  return (
+    <label className="field">
+      <span>{label}</span>
+      {hint && <small>{hint}</small>}
+      <textarea
+        rows={rows}
+        value={value}
+        placeholder={placeholder}
+        onChange={(event) => onChange(event.target.value)}
+      />
+    </label>
+  );
+}
+
 export default function Home() {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
@@ -9,201 +64,132 @@ export default function Home() {
   const [location, setLocation] = useState("");
   const [linkedin, setLinkedin] = useState("");
   const [github, setGithub] = useState("");
-
   const [summary, setSummary] = useState("");
   const [education, setEducation] = useState("");
   const [experience, setExperience] = useState("");
   const [projects, setProjects] = useState("");
   const [skills, setSkills] = useState("");
 
-  const generatePDF = () => {
-    window.print();
-  };
-
   return (
-    <main className="min-h-screen bg-gray-100 p-8">
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-7xl mx-auto">
-        {/* ================= FORM ================= */}
-        <div className="bg-white p-6 rounded shadow print:hidden">
-          <h1 className="text-2xl font-bold mb-4">UK CV Builder</h1>
+    <main className="app-shell">
+      <header className="topbar print-hidden">
+        <a className="brand" href="#" aria-label="UK CV Builder home">
+          <span className="brand-mark">CV</span>
+          <span>UK CV Builder</span>
+        </a>
+        <span className="topbar-note">Free · Private · ATS-friendly</span>
+      </header>
 
-          <input
-            className="border p-2 w-full mb-3"
-            placeholder="Full Name"
-            value={name}
-            onChange={(e) => setName(e.target.value)}
-          />
+      <section className="hero print-hidden">
+        <p className="eyebrow">Built for UK job applications</p>
+        <h1>Create a polished CV in minutes.</h1>
+        <p>
+          Add your details, preview every change instantly, then save a clean,
+          recruiter-friendly PDF.
+        </p>
+      </section>
 
-          <input
-            className="border p-2 w-full mb-3"
-            placeholder="Email"
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-          />
+      <div className="workspace">
+        <aside className="editor print-hidden">
+          <div className="panel-heading">
+            <div>
+              <p className="step-label">Your details</p>
+              <h2>Build your CV</h2>
+            </div>
+            <span className="live-badge">Live preview</span>
+          </div>
 
-          <input
-            className="border p-2 w-full mb-3"
-            placeholder="Phone"
-            value={phone}
-            onChange={(e) => setPhone(e.target.value)}
-          />
+          <section className="form-section">
+            <h3>Contact information</h3>
+            <div className="field-grid">
+              <Field label="Full name" value={name} placeholder="e.g. Alex Morgan" onChange={setName} />
+              <Field label="Email address" type="email" value={email} placeholder="alex@example.com" onChange={setEmail} />
+              <Field label="Phone number" type="tel" value={phone} placeholder="+44 7700 900000" onChange={setPhone} />
+              <Field label="Location" value={location} placeholder="London, UK" onChange={setLocation} />
+              <Field label="LinkedIn" type="url" value={linkedin} placeholder="https://linkedin.com/in/..." onChange={setLinkedin} />
+              <Field label="GitHub / portfolio" type="url" value={github} placeholder="https://github.com/..." onChange={setGithub} />
+            </div>
+          </section>
 
-          <input
-            className="border p-2 w-full mb-3"
-            placeholder="Location (City, Country)"
-            value={location}
-            onChange={(e) => setLocation(e.target.value)}
-          />
+          <section className="form-section">
+            <h3>Professional profile</h3>
+            <TextAreaField
+              label="Summary"
+              hint="Aim for 3–4 concise lines tailored to the role."
+              rows={4}
+              value={summary}
+              placeholder="Results-focused software engineer with..."
+              onChange={setSummary}
+            />
+          </section>
 
-          <input
-            className="border p-2 w-full mb-3"
-            placeholder="LinkedIn URL"
-            value={linkedin}
-            onChange={(e) => setLinkedin(e.target.value)}
-          />
+          <section className="form-section">
+            <h3>Experience and qualifications</h3>
+            <TextAreaField label="Work experience" hint="Include job title, company, dates and measurable achievements." rows={7} value={experience} placeholder={"Software Engineer — Company Name | 2023–Present\n• Improved application performance by 35%..."} onChange={setExperience} />
+            <TextAreaField label="Education" rows={4} value={education} placeholder={"BSc Computer Science — University Name | 2020–2023\nFirst Class Honours"} onChange={setEducation} />
+            <TextAreaField label="Selected projects" rows={5} value={projects} placeholder={"Project name — One-line description\n• Technology used and outcome achieved"} onChange={setProjects} />
+            <TextAreaField label="Key skills" hint="Separate skills with commas or group them by category." rows={3} value={skills} placeholder="TypeScript, React, Next.js, Node.js, PostgreSQL" onChange={setSkills} />
+          </section>
 
-          <input
-            className="border p-2 w-full mb-4"
-            placeholder="GitHub URL"
-            value={github}
-            onChange={(e) => setGithub(e.target.value)}
-          />
-
-          <textarea
-            className="border p-2 w-full mb-3"
-            rows={4}
-            placeholder="Professional Summary"
-            value={summary}
-            onChange={(e) => setSummary(e.target.value)}
-          />
-
-          <textarea
-            className="border p-2 w-full mb-3"
-            rows={4}
-            placeholder="Education"
-            value={education}
-            onChange={(e) => setEducation(e.target.value)}
-          />
-
-          <textarea
-            className="border p-2 w-full mb-3"
-            rows={6}
-            placeholder="Work Experience"
-            value={experience}
-            onChange={(e) => setExperience(e.target.value)}
-          />
-
-          <textarea
-            className="border p-2 w-full mb-3"
-            rows={4}
-            placeholder="Projects"
-            value={projects}
-            onChange={(e) => setProjects(e.target.value)}
-          />
-
-          <textarea
-            className="border p-2 w-full mb-4"
-            rows={3}
-            placeholder="Skills"
-            value={skills}
-            onChange={(e) => setSkills(e.target.value)}
-          />
-
-          <button
-            onClick={generatePDF}
-            className="bg-black text-white px-6 py-2"
-          >
-            Download CV (PDF)
+          <button className="download-button" onClick={() => window.print()}>
+            <span>Download as PDF</span>
+            <span aria-hidden="true">↓</span>
           </button>
-        </div>
+          <p className="privacy-note">Your information stays in your browser and is never uploaded.</p>
+        </aside>
 
-        {/* ================= CV PREVIEW ================= */}
-        <div className="bg-white p-10 shadow text-black print-area">
-          <h2 className="text-3xl font-bold text-center">
-            {name || "Your Name"}
-          </h2>
+        <section className="preview-column">
+          <div className="preview-toolbar print-hidden">
+            <span>CV preview</span>
+            <span>A4 · ATS-friendly</span>
+          </div>
 
-          <p className="text-sm text-center text-gray-700 mt-1">
-            {email || "email@example.com"}{" "}
-            {phone && ` | ${phone}`}{" "}
-            {location && ` | ${location}`}
-          </p>
-
-          {(linkedin || github) && (
-            <p className="text-sm text-center mt-1">
-              {linkedin && (
-                <a
-                  href={linkedin}
-                  target="_blank"
-                  className="underline mr-3"
-                >
-                  LinkedIn
-                </a>
+          <article className="cv-page">
+            <header className="cv-header">
+              <h2>{name || "Your Name"}</h2>
+              <div className="contact-line">
+                <span>{email || "email@example.com"}</span>
+                {phone && <span>{phone}</span>}
+                {location && <span>{location}</span>}
+              </div>
+              {(linkedin || github) && (
+                <div className="link-line">
+                  {linkedin && <a href={linkedin} target="_blank" rel="noreferrer">LinkedIn</a>}
+                  {github && <a href={github} target="_blank" rel="noreferrer">GitHub / Portfolio</a>}
+                </div>
               )}
-              {github && (
-                <a
-                  href={github}
-                  target="_blank"
-                  className="underline"
-                >
-                  GitHub
-                </a>
-              )}
-            </p>
-          )}
+            </header>
 
-          <hr className="my-4" />
-
-          {/* SUMMARY */}
-          <section className="mb-4">
-            <h3 className="font-bold uppercase mb-1">Summary</h3>
-            <p className="text-sm whitespace-pre-line">
-              {summary ||
-                "Professional summary will appear here."}
-            </p>
-          </section>
-
-          {/* EDUCATION */}
-          <section className="mb-4">
-            <h3 className="font-bold uppercase mb-1">Education</h3>
-            <p className="text-sm whitespace-pre-line">
-              {education ||
-                "Education details will appear here."}
-            </p>
-          </section>
-
-          {/* EXPERIENCE */}
-          <section className="mb-4">
-            <h3 className="font-bold uppercase mb-1">
-              Work Experience
-            </h3>
-            <p className="text-sm whitespace-pre-line">
-              {experience ||
-                "Work experience will appear here."}
-            </p>
-          </section>
-
-          {/* PROJECTS */}
-          <section className="mb-4">
-            <h3 className="font-bold uppercase mb-1">Projects</h3>
-            <p className="text-sm whitespace-pre-line">
-              {projects ||
-                "Projects will appear here."}
-            </p>
-          </section>
-
-          {/* SKILLS */}
-          <section>
-            <h3 className="font-bold uppercase mb-1">
-              Skills
-            </h3>
-            <p className="text-sm whitespace-pre-line">
-              {skills ||
-                "Skills will appear here."}
-            </p>
-          </section>
-        </div>
+            <CvSection title="Professional Profile" content={summary} placeholder="A concise professional summary will appear here." />
+            <CvSection title="Work Experience" content={experience} placeholder="Your roles, responsibilities and achievements will appear here." />
+            <CvSection title="Education" content={education} placeholder="Your qualifications and education history will appear here." />
+            <CvSection title="Selected Projects" content={projects} placeholder="Your most relevant projects will appear here." />
+            <CvSection title="Key Skills" content={skills} placeholder="Your key technical and professional skills will appear here." />
+          </article>
+        </section>
       </div>
+
+      <footer className="footer print-hidden">
+        <span>UK CV Builder</span>
+        <span>Simple, professional CVs for your next opportunity.</span>
+      </footer>
     </main>
+  );
+}
+
+function CvSection({
+  title,
+  content,
+  placeholder,
+}: {
+  title: string;
+  content: string;
+  placeholder: string;
+}) {
+  return (
+    <section className="cv-section">
+      <h3>{title}</h3>
+      <p className={!content ? "placeholder" : ""}>{content || placeholder}</p>
+    </section>
   );
 }
