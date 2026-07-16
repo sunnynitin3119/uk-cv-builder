@@ -1,69 +1,113 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss";
 
-/* ===== ATS SAFE BASE ===== */
+:root {
+  --ink: #172033;
+  --muted: #667085;
+  --line: #e3e7ef;
+  --surface: #ffffff;
+  --background: #f4f6fa;
+  --accent: #3157d5;
+  --accent-dark: #2445b5;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
 body {
+  margin: 0;
+  color: var(--ink);
+  background: var(--background);
   font-family: Arial, Helvetica, sans-serif;
-  color: #000;
-  background: #fff;
 }
 
-/* ===== PRINT (PDF) RULES ===== */
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+button, input, textarea { font: inherit; }
 
-/* ===============================
-   GLOBAL CV STYLES
-   =============================== */
+.app-shell { min-height: 100vh; }
 
-.print-area {
-  max-width: 800px;
-  margin: 0 auto;
-  padding: 0;
+.topbar {
+  height: 68px;
+  padding: 0 max(24px, calc((100vw - 1240px) / 2));
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: rgba(255,255,255,.92);
+  border-bottom: 1px solid var(--line);
+  backdrop-filter: blur(12px);
 }
 
-a {
-  color: black;
-  text-decoration: underline;
+.brand { display: flex; align-items: center; gap: 11px; color: var(--ink); font-weight: 750; text-decoration: none; }
+.brand-mark { display: grid; place-items: center; width: 34px; height: 34px; color: white; background: var(--accent); border-radius: 9px; font-size: 12px; letter-spacing: .04em; }
+.topbar-note { color: var(--muted); font-size: 13px; }
+
+.hero { max-width: 1240px; margin: 0 auto; padding: 60px 24px 40px; }
+.eyebrow, .step-label { margin: 0 0 8px; color: var(--accent); font-size: 12px; font-weight: 750; letter-spacing: .11em; text-transform: uppercase; }
+.hero h1 { max-width: 700px; margin: 0; font-size: clamp(36px, 5vw, 58px); line-height: 1.05; letter-spacing: -.045em; }
+.hero > p:last-child { max-width: 630px; margin: 20px 0 0; color: var(--muted); font-size: 18px; line-height: 1.65; }
+
+.workspace { max-width: 1240px; margin: 0 auto; padding: 0 24px 72px; display: grid; grid-template-columns: minmax(0, .9fr) minmax(500px, 1.1fr); gap: 28px; align-items: start; }
+.editor, .preview-column { min-width: 0; }
+.editor { padding: 30px; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; box-shadow: 0 10px 35px rgba(29, 42, 72, .06); }
+.panel-heading { display: flex; justify-content: space-between; align-items: flex-start; padding-bottom: 24px; border-bottom: 1px solid var(--line); }
+.panel-heading h2 { margin: 0; font-size: 25px; letter-spacing: -.025em; }
+.live-badge { padding: 7px 10px; color: #147a54; background: #eaf8f1; border-radius: 999px; font-size: 11px; font-weight: 700; }
+.live-badge::before { content: ""; display: inline-block; width: 6px; height: 6px; margin-right: 6px; background: #20a66f; border-radius: 50%; }
+
+.form-section { padding-top: 25px; }
+.form-section + .form-section { margin-top: 6px; border-top: 1px solid var(--line); }
+.form-section h3 { margin: 0 0 18px; font-size: 15px; }
+.field-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.field { display: block; margin-bottom: 17px; }
+.field > span { display: block; margin-bottom: 7px; font-size: 13px; font-weight: 700; }
+.field small { display: block; margin: -2px 0 8px; color: var(--muted); font-size: 11px; line-height: 1.4; }
+.field input, .field textarea { width: 100%; padding: 11px 12px; color: var(--ink); background: #fbfcfe; border: 1px solid #d7dce5; border-radius: 8px; outline: none; transition: border-color .2s, box-shadow .2s, background .2s; }
+.field textarea { resize: vertical; line-height: 1.55; }
+.field input::placeholder, .field textarea::placeholder { color: #9ba3b2; }
+.field input:focus, .field textarea:focus { background: white; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(49,87,213,.11); }
+.download-button { width: 100%; margin-top: 8px; padding: 14px 18px; display: flex; justify-content: space-between; color: white; background: var(--accent); border: 0; border-radius: 9px; font-weight: 750; cursor: pointer; transition: background .2s, transform .2s; }
+.download-button:hover { background: var(--accent-dark); transform: translateY(-1px); }
+.privacy-note { margin: 12px 0 0; color: var(--muted); text-align: center; font-size: 11px; }
+
+.preview-column { position: sticky; top: 24px; }
+.preview-toolbar { display: flex; justify-content: space-between; margin-bottom: 10px; color: var(--muted); font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; }
+.cv-page { min-height: 842px; padding: 58px 62px; color: #172033; background: white; border: 1px solid #e4e7ec; box-shadow: 0 18px 50px rgba(29, 42, 72, .12); }
+.cv-header { padding-bottom: 22px; border-bottom: 2px solid #263a68; }
+.cv-header h2 { margin: 0 0 10px; color: #17233f; font-family: Georgia, "Times New Roman", serif; font-size: 34px; letter-spacing: -.025em; }
+.contact-line, .link-line { display: flex; flex-wrap: wrap; gap: 7px 18px; color: #505b70; font-size: 11px; }
+.contact-line span + span::before { content: "•"; margin-right: 18px; color: #a1a8b5; }
+.link-line { margin-top: 7px; }
+.link-line a { color: #3157a8; text-decoration: none; border-bottom: 1px solid #b7c4df; }
+.cv-section { margin-top: 25px; break-inside: avoid; }
+.cv-section h3 { margin: 0 0 9px; color: #263a68; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; }
+.cv-section p { margin: 0; color: #343d50; font-size: 11px; line-height: 1.65; white-space: pre-line; }
+.cv-section .placeholder { color: #9da4b1; font-style: italic; }
+
+.footer { max-width: 1240px; margin: 0 auto; padding: 25px 24px 45px; display: flex; justify-content: space-between; color: var(--muted); border-top: 1px solid var(--line); font-size: 12px; }
+
+@media (max-width: 900px) {
+  .workspace { grid-template-columns: 1fr; }
+  .preview-column { position: static; }
 }
 
-/* ===============================
-   PRINT / PDF STYLES
-   =============================== */
+@media (max-width: 600px) {
+  .topbar-note { display: none; }
+  .hero { padding-top: 40px; }
+  .workspace { padding-inline: 14px; }
+  .editor { padding: 22px 18px; }
+  .field-grid { grid-template-columns: 1fr; gap: 0; }
+  .cv-page { min-height: 0; padding: 38px 30px; }
+  .contact-line span + span::before { display: none; }
+  .footer { flex-direction: column; gap: 8px; }
+}
+
+@page { size: A4; margin: 14mm; }
+
 @media print {
-  body {
-    background: white;
-  }
-
-  /* Remove UI elements */
-  button {
-    display: none;
-  }
-
-  /* Clean CV container */
-  .print-area {
-    box-shadow: none;
-    padding: 0;
-  }
-
-  /* ===== MULTI-PAGE SUPPORT ===== */
-
-  /* Force new page */
-  .page-break {
-    break-before: page;
-    page-break-before: always;
-  }
-
-  /* Prevent bad splits */
-  h1, h2, h3 {
-    break-after: avoid;
-    page-break-after: avoid;
-  }
-
-  ul, li, p {
-    break-inside: avoid;
-    page-break-inside: avoid;
-  }
+  body { background: white; }
+  .print-hidden { display: none !important; }
+  .workspace { display: block; max-width: none; padding: 0; }
+  .preview-column { position: static; }
+  .cv-page { min-height: 0; padding: 0; border: 0; box-shadow: none; }
+  .cv-section, h1, h2, h3 { break-inside: avoid; }
+  .placeholder { display: none; }
 }
